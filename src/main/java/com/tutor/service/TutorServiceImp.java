@@ -1,3 +1,4 @@
+
 package com.tutor.service;
 
 import java.util.List;
@@ -32,13 +33,10 @@ public class TutorServiceImp implements TutorService {
     public TutorDTO updateTutor(long tutor_id, TutorDTO dto) {
 
         Tutor existing = repo.findById(tutor_id)
-                .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
+            .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
 
-        // Don't update tutor_id
         existing.setName(dto.getName());
         existing.setPhonenumber(dto.getPhonenumber());
-        existing.setEmail(dto.getEmail());
-        existing.setCity(dto.getCity());
         existing.setCourse(dto.getCourse());
 
         Tutor updated = repo.save(existing);
@@ -51,7 +49,7 @@ public class TutorServiceImp implements TutorService {
     public String deleteTutor(long tutor_id) {
 
         Tutor existing = repo.findById(tutor_id)
-                .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
+            .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
 
         repo.delete(existing);
 
@@ -63,62 +61,20 @@ public class TutorServiceImp implements TutorService {
     public TutorDTO getTutor(long tutor_id) {
 
         Tutor t = repo.findById(tutor_id)
-                .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
+            .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
 
         return mapToDTO(t);
     }
 
-    // Search by Name
+    // Live Search by Name, Phone Number and Course
     @Override
-    public List<TutorDTO> findByName(String name) {
+    public List<TutorDTO> searchTutors(String search) {
 
-        List<Tutor> tutors = repo.findByName(name);
+        List<Tutor> tutors = repo.searchTutors(search);
 
         return tutors.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
-    }
-
-    // Search by Phone Number
-    @Override
-    public TutorDTO findByPhonenumber(long phonenumber) {
-
-        Tutor t = repo.findByPhonenumber(phonenumber)
-                .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
-
-        return mapToDTO(t);
-    }
-
-    // Search by Email
-    @Override
-    public TutorDTO findByEmail(String email) {
-
-        Tutor t = repo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Tutor Not Found"));
-
-        return mapToDTO(t);
-    }
-
-    // Search by City
-    @Override
-    public List<TutorDTO> findByCity(String city) {
-
-        List<Tutor> tutors = repo.findByCity(city);
-
-        return tutors.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
-    }
-
-    // Search by Course
-    @Override
-    public List<TutorDTO> findByCourse(String course) {
-
-        List<Tutor> tutors = repo.findByCourse(course);
-
-        return tutors.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+            .map(this::mapToDTO)
+            .collect(Collectors.toList());
     }
 
     // Get All Tutors
@@ -128,20 +84,18 @@ public class TutorServiceImp implements TutorService {
         List<Tutor> list = repo.findAll();
 
         return list.stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+            .map(this::mapToDTO)
+            .collect(Collectors.toList());
     }
 
     // DTO -> Entity
     public Tutor mapToEntity(TutorDTO dto) {
 
         return Tutor.builder()
-                .name(dto.getName())
-                .phonenumber(dto.getPhonenumber())
-                .email(dto.getEmail())
-                .city(dto.getCity())
-                .course(dto.getCourse())
-                .build();
+            .name(dto.getName())
+            .phonenumber(dto.getPhonenumber())
+            .course(dto.getCourse())
+            .build();
     }
 
     // Entity -> DTO
@@ -152,8 +106,6 @@ public class TutorServiceImp implements TutorService {
         dto.setTutor_id(t.getTutor_id());
         dto.setName(t.getName());
         dto.setPhonenumber(t.getPhonenumber());
-        dto.setEmail(t.getEmail());
-        dto.setCity(t.getCity());
         dto.setCourse(t.getCourse());
 
         return dto;

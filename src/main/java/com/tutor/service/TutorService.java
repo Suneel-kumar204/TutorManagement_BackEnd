@@ -1,31 +1,22 @@
 package com.tutor.service;
 
-
 import java.util.List;
 
 import com.tutor.dto.TutorDTO;
 
 public interface TutorService {
-	
-	TutorDTO addTutor(TutorDTO dto);
-	TutorDTO updateTutor(long tutor_id,TutorDTO dto);
-	String deleteTutor(long tutor_id);
-	TutorDTO getTutor(long tutor_id);
-	
-	List<TutorDTO> findByName(String name);
 
-    TutorDTO findByPhonenumber(long phonenumber);
+    TutorDTO addTutor(TutorDTO dto);
 
-    TutorDTO findByEmail(String email);
+    TutorDTO updateTutor(long tutor_id, TutorDTO dto);
 
-    List<TutorDTO> findByCity(String city);
-    
-    List<TutorDTO> findByCourse(String course);
+    String deleteTutor(long tutor_id);
 
-	
-	List<TutorDTO> getAllTutors();
-	
-	
-	
+    TutorDTO getTutor(long tutor_id);
+
+    // Live Search by Name, Phone Number and Course
+    List<TutorDTO> searchTutors(String search);
+
+    List<TutorDTO> getAllTutors();
 
 }
