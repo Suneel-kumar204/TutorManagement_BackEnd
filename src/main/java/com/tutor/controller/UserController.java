@@ -55,7 +55,8 @@ public class UserController {
 
     // User Login
     @PostMapping("/login")
-    public ResponseEntity<?> loginUser(@RequestBody Map<String, String> loginData) {
+    public ResponseEntity<?> loginUser(
+            @RequestBody Map<String, String> loginData) {
 
         try {
 
@@ -81,6 +82,35 @@ public class UserController {
 
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
+                    .body(response);
+        }
+    }
+
+    // Forgot Password
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(
+            @RequestBody Map<String, String> data) {
+
+        try {
+
+            String phonenumber = data.get("phonenumber");
+            String newPassword = data.get("newPassword");
+
+            service.resetPassword(phonenumber, newPassword);
+
+            Map<String, String> response = new HashMap<>();
+
+            response.put("message", "Password Reset Successful");
+
+            return ResponseEntity.ok(response);
+
+        } catch (RuntimeException e) {
+
+            Map<String, String> response = new HashMap<>();
+            response.put("message", e.getMessage());
+
+            return ResponseEntity
+                    .badRequest()
                     .body(response);
         }
     }

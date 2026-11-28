@@ -35,7 +35,7 @@ public class Tutor {
     @Column(name = "Name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "phoneNumber", nullable = false, length = 15)
+    @Column(name = "phoneNumber", nullable = false, length = 10)
     private String phonenumber;
 
     @Column(name = "Course", nullable = false, length = 50)

@@ -9,4 +9,6 @@ public interface UserService {
 
     User loginUser(String loginId, String password);
 
+    void resetPassword(String phonenumber, String newPassword);
+
 }
