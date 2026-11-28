@@ -38,6 +38,6 @@ public class Tutor {
     @Column(name = "phoneNumber", nullable = false, length = 10)
     private String phonenumber;
 
-    @Column(name = "Course", nullable = false, length = 50)
+    @Column(name = "Course", nullable = false, length = 100)
     private String course;
 }
